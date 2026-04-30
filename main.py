@@ -87,7 +87,7 @@ try:
 
     with st.sidebar:
         selected_month = st.selectbox("Select Month", month_list)
-        budget = st.number_input("Monthly Goal (INR)", value=15000)
+        budget = st.number_input("Monthly Goal (INR)", value=10000)
 
     filtered_df = df[df['month_year'] == selected_month] if not df.empty else df
     total_spent = filtered_df['amount'].sum() if not filtered_df.empty else 0
