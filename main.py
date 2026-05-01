@@ -75,7 +75,7 @@ try:
     month_list = [curr_dt.strftime('%B %Y'), (curr_dt.replace(day=28) + timedelta(days=4)).strftime('%B %Y')]
 
     if not df.empty:
-        df['created_at'] = pd.to_datetime(df['created_at'])
+        df['created_at'] = pd.to_datetime(df['created_at'], format='ISO8601', utc=True)
         df['month_year'] = df['created_at'].dt.strftime('%B %Y')
         db_months = df['month_year'].unique().tolist()
         month_list = sorted(list(set(month_list + db_months)), key=lambda x: datetime.strptime(x, '%B %Y'), reverse=True)
