@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 
 # --- 1. VYAY ENGINE (Database Config) ---
 # Note: In production, use st.secrets for keys
+# hello
 URL = "https://fdyxynytdqwzpugxiwmb.supabase.co"
 KEY = "sb_publishable_HjLfTBCWVXWPCQNF50i2Ag_bVzjOckU"
 supabase: Client = create_client(URL, KEY)
